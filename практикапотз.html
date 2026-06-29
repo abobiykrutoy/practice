@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Карпов Артур · Эксперт</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f6fa;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+      line-height: 1.5;
+      color: #1e2a3a;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .vcard {
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.25);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+      padding: 2rem 2.5rem 2.5rem;
+    }
+
+    .slide {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid #e9edf4;
+      padding-bottom: 2rem;
+    }
+    .slide:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 1rem;
+    }
+    .hero-text {
+      flex: 2 1 240px;
+    }
+    .hero-text h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0a1a2b;
+      margin-bottom: 0.3rem;
+    }
+    .hero-text .title-line {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #2c4b6e;
+      border-left: 4px solid #3b7bb7;
+      padding-left: 0.9rem;
+      background: #f0f5fd;
+      display: inline-block;
+      padding: 0.4rem 1.2rem 0.4rem 1rem;
+      border-radius: 0 40px 40px 0;
+      margin-top: 0.2rem;
+    }
+    .hero-avatar {
+      flex: 0 0 130px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .avatar-placeholder {
+      width: 130px;
+      height: 130px;
+      background: linear-gradient(145deg, #d9e2ef, #bcc9db);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      font-weight: 300;
+      color: #1f3a57;
+      box-shadow: 0 8px 14px rgba(0,20,40,0.08);
+      border: 2px solid white;
+      outline: 1px solid #ccd8e8;
+    }
+    .avatar-placeholder span {
+      transform: scale(1.1);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #0a1f33;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 3px solid #dce4ef;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section-title small {
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: #4a6a8a;
+      margin-left: auto;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem 1.8rem;
+    }
+    .activity-block {
+      background: #f9fbfd;
+      padding: 0.8rem 1.2rem 1rem 1.2rem;
+      border-radius: 20px;
+      border: 1px solid #eef3f9;
+      transition: background 0.1s;
+    }
+    .activity-block h4 {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1d3b5a;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px dashed #d0dcec;
+      padding-bottom: 0.4rem;
+    }
+    .activity-block ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .activity-block li {
+      font-size: 0.95rem;
+      padding: 0.3rem 0 0.2rem 0.9rem;
+      position: relative;
+      color: #1f3349;
+      border-bottom: 1px solid #eef2f8;
+    }
+    .activity-block li:last-child {
+      border-bottom: none;
+    }
+    .activity-block li::before {
+      content: "▹";
+      color: #3b7bb7;
+      position: absolute;
+      left: -0.2rem;
+      font-weight: 500;
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .service-item {
+      background: #f9fcff;
+      padding: 0.9rem 1.4rem;
+      border-radius: 60px 16px 16px 60px;
+      border-left: 6px solid #3b7bb7;
+      font-size: 1rem;
+      color: #1a2e44;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .service-item::before {
+      content: "●";
+      color: #3b7bb7;
+      font-size: 1.2rem;
+      margin-right: 0.4rem;
+      opacity: 0.7;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem 2.5rem;
+    }
+    .contact-info {
+      flex: 1 1 200px;
+    }
+    .contact-info p {
+      margin: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      background: #f5f9ff;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      color: #133048;
+    }
+    .contact-info p i {
+      font-style: normal;
+      font-weight: 500;
+      color: #2d5f8a;
+      min-width: 1.8rem;
+    }
+    .contact-form {
+      flex: 2 1 280px;
+      background: #f7faff;
+      padding: 1.2rem 1.5rem 1.8rem;
+      border-radius: 28px;
+      border: 1px solid #e0eaf5;
+    }
+    .contact-form h4 {
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: #0b293f;
+    }
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #3c5c7c;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid #dae2ed;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      background: white;
+      transition: 0.2s;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #3b7bb7;
+      box-shadow: 0 0 0 3px rgba(59, 123, 183, 0.2);
+    }
+    .form-group textarea {
+      border-radius: 24px;
+      resize: vertical;
+      min-height: 90px;
+    }
+    .btn-submit {
+      background: #1d3b5a;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 8px rgba(0,30,60,0.08);
+    }
+    .btn-submit:hover {
+      background: #2c5280;
+      transform: scale(1.01);
+      box-shadow: 0 6px 12px rgba(0,40,70,0.12);
+    }
+    .btn-submit:active {
+      background: #12334d;
+    }
+
+    @media (max-width: 640px) {
+      .vcard {
+        padding: 1.5rem 1.2rem;
+        border-radius: 28px;
+      }
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+      .hero-text .title-line {
+        font-size: 1rem;
+        padding: 0.3rem 1rem 0.3rem 0.8rem;
+      }
+      .avatar-placeholder {
+        width: 100px;
+        height: 100px;
+        font-size: 2.8rem;
+      }
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+      .service-item {
+        border-radius: 20px;
+        border-left-width: 4px;
+        padding: 0.8rem 1rem;
+      }
+      .contact-grid {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .contact-info p {
+        padding: 0.4rem 1rem;
+        font-size: 0.95rem;
+        flex-wrap: wrap;
+      }
+      .section-title {
+        font-size: 1.15rem;
+      }
+    }
+
+    .text-muted {
+      color: #53738b;
+      font-size: 0.85rem;
+    }
+    .mt-1 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e0e8f2;
+      margin: 0.5rem 0 1.2rem;
+    }
+
+    a {
+      color: #1d4d7a;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="vcard">
+
+    <div class="slide hero">
+      <div class="hero-text">
+        <h1>Карпов Артур</h1>
+        <div class="title-line">Эксперт по работе с молодежью &amp; GR / B2S</div>
+        <div style="margin-top: 0.7rem; font-size: 0.95rem; color: #2f4d6e;">
+          <span style="background: #eef3fa; padding: 0.2rem 1rem; border-radius: 30px;">научно-аналитический · управление проектами</span>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <div class="avatar-placeholder"><span>АК</span></div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="section-title">
+        <span>О деятельности</span>
+        <small>экспертиза &amp; управление</small>
+      </div>
+      <div class="grid-2col">
+
+        <div class="activity-block">
+          <h4>Научно-аналитическая</h4>
+          <ul>
+            <li>Председатель СНО исторического факультета СВФУ</li>
+            <li>Аналитик АНО «Горизонты Сатурна»</li>
+            <li>Член комитета по науке, образованию и патриотическому воспитанию Молодёжного парламента РС(Я)</li>
+          </ul>
+        </div>
+
+        <div class="activity-block">
+          <h4>Управление проектами &amp; GR</h4>
+          <ul>
+            <li>Руководитель студенческой команды проекта «Твой Ход»</li>
+            <li>Член Совета Молодёжных Общественных Организаций при Общественной палате РС(Я)</li>
+          </ul>
+        </div>
+
+        <div class="activity-block" style="grid-column: span 1;">
+          <h4>Развитие &amp; предпринимательство</h4>
+          <ul>
+            <li>Руководитель бизнес-инкубатора «Сатурн ПромТех»</li>
+            <li>Руководитель сообщества «Цифровая Молодёжь Якутии»</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="section-title">
+        <span>Услуги</span>
+        <small>экспертная поддержка</small>
+      </div>
+      <div class="service-list">
+        <div class="service-item">Комплексный анализ общественного мнения, выявление ключевых социальных трендов и подготовка аналитических отчетов</div>
+        <div class="service-item">Полный цикл организации деловых форумов, стратегических сессий и общественных слушаний</div>
+        <div class="service-item">Экспертная оценка потенциала проектов, разработка дорожных карт их реализации. Взаимодействие с профильными ведомствами и институтами развития для получения поддержки и финансирования</div>
+      </div>
+    </div>
+
+    <div class="slide" style="margin-bottom: 0; padding-bottom: 0;">
+      <div class="section-title">
+        <span>Контакты</span>
+        <small>свяжитесь удобным способом</small>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><i></i> <a href="mailto:arturkarpov_work@mail.ru">arturkarpov_work@mail.ru</a></p>
+          <p><i></i> <a href="tel:+79248631005">8 924 863-10-05</a> <span style="font-size:0.8rem; background: #e4ecf5; padding:0 0.6rem; border-radius:30px; margin-left:0.3rem;">MAX</span></p>
+          <div style="margin-top: 0.8rem; font-size: 0.85rem; color: #3a5f7a; background: #ecf3fb; padding: 0.4rem 1rem; border-radius: 60px; display: inline-block;">
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h4>Напишите мне</h4>
+          <form id="callbackForm" onsubmit="event.preventDefault(); alert('Спасибо! Ваше сообщение отправлено (демо-режим).'); this.reset();">
+            <div class="form-group">
+              <label for="name">ФИО</label>
+              <input type="text" id="name" placeholder="Иванов Иван Иванович" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Телефон или почта</label>
+              <input type="text" id="phone" placeholder="+7 999 123-45-67 или email@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="msg">Сообщение</label>
+              <textarea id="msg" placeholder="Кратко опишите вопрос или тему сотрудничества..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Отправить ➔</button>
+          </form>
+          <div style="font-size:0.75rem; margin-top: 0.6rem; color: #58738b; text-align: right;">* демонстрационная форма</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 1.8rem; font-size: 0.8rem; color: #7b95b2; border-top: 1px solid #e2eaf3; padding-top: 1.2rem; text-align: center; letter-spacing: 0.02em;">
+      Карпов Артур · Эксперт по работе с молодежью и GR/B2S
+    </div>
+  </div>
+</body>
+</html>
